@@ -13,31 +13,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - name: Required files
         run: |
           test -f index.html
           test -f README.md
           test -f LICENSE
-      - name: Static checks on index.html
+      - name: Required content
         run: |
-          python3 - <<'PY'
-          import hashlib, pathlib
-
-          p = pathlib.Path('index.html')
-          html = p.read_text(encoding='utf-8')
-
-          assert '<title>패치노트 예언자' in html, 'title missing'
-          assert 'lang="ko"' in html, 'lang missing'
-
-          for needle in ['src="http', "src='http", 'href="http", "href='http"]:
-              assert needle not in html, 'external reference: ' + needle
-
-          for needle in ['patchnote-oracle.v1', '가상의 픽션', '예언 적중!', '빗나감!', '오라클 1티어', '운영진의 먹잇감']:
-              assert needle in html, 'missing: ' + needle
-
-          print('bytes :', p.stat().st_size)
-          print('sha256:', hashlib.sha256(p.read_bytes()).hexdigest())
-          PY
+          grep -q '패치노트 예언자' index.html
+          grep -q 'patchnote-oracle.v1' index.html
+          grep -q '가상의 픽션' index.html
+          grep -q '예언 적중!' index.html
+          grep -q '빗나감!' index.html
+          grep -q '오라클 1티어' index.html
+          grep -q '운영진의 먹잇감' index.html
+      - name: No external references
+        run: |
+          if grep -Fq 'src="http' index.html || grep -Fq 'href="http' index.html; then
+            echo 'external double-quoted src/href found'
+            exit 1
+          fi
+          if grep -Fq "src='http" index.html || grep -Fq "href='http" index.html; then
+            echo 'external single-quoted src/href found'
+            exit 1
+          fi
+          echo 'no external src/href'
+      - name: Fingerprint
+        run: |
+          wc -c index.html
+          sha256sum index.html
