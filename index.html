@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>패치노트 예언자 — Patchnote Oracle</title>
+<meta name="description" content="패치노트 예언자(Patchnote Oracle) — 모호한 패치노트 한 줄을 읽고, 운영진의 진심(버프·너프·잠수함 패치·치명적 버그·긴급점검·보상 사료)을 맞히는 유쾌한 예언 퀴즈 게임. 모든 게임·운영사·댓글은 가상의 픽션입니다.">
+<meta name="theme-color" content="#F5ECD8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFFBF0' stroke='%23241F18' stroke-width='3'/%3E%3Ccircle cx='32' cy='30' r='16' fill='%23EBA53C' stroke='%23241F18' stroke-width='3'/%3E%3Cpath d='M18 50h28l5 8H13z' fill='%23241F18'/%3E%3Cpath d='M37 20l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z' fill='%23FFFBF0'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#F5ECD8;
+  --paper-2:#FFFBF0;
+  --paper-3:#EADFC6;
+  --ink:#241F18;
+  --ink-2:#57503F;
+  --ink-3:#8B8067;
+  --amber:#EBA53C;
+  --amber-deep:#8F560C;
+  --amber-soft:#FBE6B8;
+  --forest:#2C5C44;
+  --forest-soft:#DCEBE1;
+  --rust:#BE4A28;
+  --rust-soft:#F8DCCF;
+  --navy:#2E4E7E;
+  --navy-soft:#DCE5F2;
+  --plum:#6C3D86;
+  --plum-soft:#EBDFF4;
+  --olive:#54661A;
+  --olive-soft:#EAEFCC;
+  --serif:"Noto Serif KR","Noto Serif CJK KR","AppleMyungjo","Nanum Myeongjo","Batang",Georgia,serif;
+  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.5;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(circle at 8% -8%, rgba(235,165,60,.22), transparent 40%),
+    radial-gradient(circle at 106% 106%, rgba(44,92,68,.12), transparent 44%),
+    radial-gradient(rgba(36,31,24,.065) 1px, transparent 1.3px);
+  background-size:auto, auto, 18px 18px;
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p,ol,ul,blockquote,figure{margin:0;}
+ol,ul{padding:0;}
+button{font:inherit;color:inherit;}
+.hidden{display:none !important;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+.only-narrow{display:none;}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:14px;}
+
+.shell{
+  max-width:1280px;
+  margin:0 auto;
+  padding:34px 44px 40px;
+  display:grid;
+  grid-template-columns:300px minmax(0,1fr);
+  gap:52px;
+  align-items:start;
+}
+
+/* ───────── masthead ───────── */
+.masthead{position:sticky;top:34px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0;}
+.mast-kicker{display:flex;align-items:center;gap:9px;font-size:11.5px;font-weight:800;letter-spacing:.2em;color:var(--ink-2);}
+.mast-kicker::before{content:"";width:26px;height:2px;background:var(--ink);border-radius:2px;}
+.mast-title{font-family:var(--serif);font-weight:900;font-size:66px;line-height:1.04;letter-spacing:-.035em;word-break:keep-all;}
+.mast-title em{font-style:normal;color:var(--rust);background:linear-gradient(transparent 64%, var(--amber) 64%, var(--amber) 90%, transparent 90%);padding:0 .04em;}
+.mast-tag{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.5;color:var(--ink-2);letter-spacing:-.01em;}
+.seal{margin-top:2px;line-height:0;}
+.seal svg{width:126px;height:126px;display:block;}
+.mast-credit{font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.5;}
+.record{
+  width:100%;
+  background:var(--paper-2);
+  border:2px solid var(--ink);
+  border-radius:16px;
+  padding:13px 16px 12px;
+  box-shadow:0 3px 0 var(--ink);
+}
+.record-head{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--ink-2);margin-bottom:8px;}
+.record-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.record-grid div{display:flex;flex-direction:column;gap:1px;min-width:0;}
+.record-grid span{font-size:11px;font-weight:700;color:var(--ink-2);white-space:nowrap;}
+.record-grid b{font-family:var(--serif);font-size:21px;font-weight:900;line-height:1.2;letter-spacing:-.02em;white-space:nowrap;}
+.disclaimer{font-size:11.5px;line-height:1.55;color:var(--ink-3);font-weight:600;word-break:keep-all;}
+
+/* ───────── stage ───────── */
+.stage{min-width:0;}
+
+.hud{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:20px;
+  padding:12px 20px;
+  background:var(--paper-2);
+  border:2px solid var(--ink);
+  border-radius:16px;
+  box-shadow:0 3px 0 var(--ink);
+}
+.hud-label{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--ink-2);line-height:1.3;}
+.hud-round strong{font-family:var(--serif);font-size:25px;font-weight:900;line-height:1.1;}
+.hud-round .of{font-size:14px;font-weight:700;color:var(--ink-2);}
+.hud-conf{min-width:0;display:flex;flex-direction:column;gap:5px;}
+.hud-conf-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+.hud-rate{font-family:var(--serif);font-size:21px;font-weight:900;line-height:1;}
+.gauge{height:11px;border-radius:999px;background:var(--paper-3);border:1.5px solid var(--ink);overflow:hidden;}
+.gauge-fill{height:100%;width:0%;background:var(--amber);border-radius:999px;transition:width .55s cubic-bezier(.2,.8,.2,1);}
+.hud-combo{text-align:right;}
+.combo-val{display:flex;align-items:baseline;justify-content:flex-end;gap:5px;}
+.combo-val strong{font-family:var(--serif);font-size:25px;font-weight:900;line-height:1.1;}
+.combo-fire{font-size:17px;line-height:1;opacity:0;transition:opacity .2s, transform .2s;}
+.combo-fire.hot{opacity:1;transform:scale(1.12);}
+
+.pips{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:12px 2px 14px;}
+.pip{
+  width:25px;height:25px;border-radius:50%;
+  border:2px dashed rgba(36,31,24,.32);
+  display:grid;place-items:center;
+  font-size:12px;font-weight:900;line-height:1;
+  color:var(--paper-2);
+  background:transparent;
+}
+.pip.now{border-style:solid;border-color:var(--ink);box-shadow:0 0 0 3px var(--amber);}
+.pip.hit{background:var(--forest);border:2px solid var(--ink);}
+.pip.miss{background:var(--rust);border:2px solid var(--ink);}
+
+.screen{animation:screenIn .2s ease both;}
+@keyframes screenIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* ───────── start / cover ───────── */
+.cover{
+  background:var(--paper-2);
+  border:2px solid var(--ink);
+  border-radius:24px;
+  padding:34px 38px 34px;
+  box-shadow:0 5px 0 var(--ink);
+}
+.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.16em;color:var(--ink-2);text-transform:uppercase;}
+.cover-title{font-family:var(--serif);font-weight:900;font-size:44px;line-height:1.24;letter-spacing:-.03em;margin-top:10px;word-break:keep-all;}
+.cover-lead{font-size:16px;line-height:1.68;color:var(--ink-2);font-weight:500;margin-top:14px;max-width:640px;word-break:keep-all;}
+.how{list-style:none;margin:24px 0 0;display:flex;flex-direction:column;gap:10px;}
+.how li{display:flex;align-items:flex-start;gap:13px;padding:13px 15px;border-radius:15px;background:var(--paper);border:1.5px solid rgba(36,31,24,.16);}
+.how-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper-2);display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:15px;margin-top:1px;}
+.how b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.01em;line-height:1.4;}
+.how .how-d{display:block;font-size:13.5px;font-weight:500;color:var(--ink-2);line-height:1.55;margin-top:2px;word-break:keep-all;}
+.btn-start{margin-top:24px;width:100%;max-width:420px;}
+.record-inline{margin-top:20px;width:100%;}
+.disclaimer-inline{margin-top:14px;font-size:11.5px;line-height:1.55;color:var(--ink-3);font-weight:600;word-break:keep-all;}
+
+/* ───────── buttons ───────── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:2px solid var(--ink);border-radius:999px;
+  padding:15px 28px;min-height:58px;
+  font-family:var(--sans);font-weight:900;font-size:18px;letter-spacing:-.01em;
+  cursor:pointer;user-select:none;
+  transition:transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+}
+.btn-primary{background:var(--amber);color:var(--ink);box-shadow:0 5px 0 var(--ink);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink);background:#F0AE48;}
+.btn-primary:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink);}
+.btn-ghost{background:var(--paper-2);color:var(--ink);box-shadow:0 5px 0 var(--ink);}
+.btn-ghost:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink);}
+.btn-ghost:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink);}
+.btn-xl{font-size:20px;padding:18px 34px;min-height:64px;}
+.btn .arrow{display:inline-block;transition:transform .15s ease;}
+.btn:hover .arrow{transform:translateX(4px);}
+
+/* ───────── patch card ───────── */
+.patch-card{
+  background:var(--paper-2);
+  border:2px solid var(--ink);
+  border-radius:22px;
+  padding:22px 26px 20px;
+  box-shadow:0 5px 0 var(--ink);
+}
+.patch-head{display:flex;align-items:center;gap:13px;min-width:0;}
+.patch-logo{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:19px;line-height:1;}
+.logo-a{background:var(--amber);}
+.logo-b{background:var(--forest-soft);}
+.logo-c{background:var(--rust-soft);}
+.logo-d{background:var(--navy-soft);}
+.patch-headtxt{min-width:0;flex:1;}
+.patch-game{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:16.5px;font-weight:800;line-height:1.3;letter-spacing:-.01em;}
+.patch-ver{font-size:11.5px;font-weight:800;padding:2px 8px 3px;border-radius:6px;background:var(--ink);color:var(--paper-2);letter-spacing:.02em;white-space:nowrap;}
+.patch-meta{font-size:12.5px;font-weight:600;color:var(--ink-2);margin-top:1px;}
+.patch-tag{flex:none;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--ink-2);border:1.5px solid var(--ink-2);border-radius:999px;padding:4px 11px;white-space:nowrap;}
+.patch-note{margin-top:16px;font-family:var(--serif);font-weight:900;font-size:33px;line-height:1.42;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere;}
+.patch-foot{margin-top:14px;font-size:12.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.005em;}
+
+.ask{display:flex;align-items:center;gap:12px;margin:20px 4px 10px;font-size:13.5px;font-weight:800;letter-spacing:.08em;color:var(--ink-2);}
+.ask::after{content:"";flex:1;height:1.5px;background:rgba(36,31,24,.2);}
+
+.choices{display:flex;flex-direction:column;gap:12px;}
+.choice{
+  display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;align-items:start;
+  width:100%;text-align:left;
+  background:var(--paper-2);
+  border:2px solid var(--ink);border-radius:18px;
+  padding:14px 18px 15px 15px;
+  cursor:pointer;
+  box-shadow:0 4px 0 var(--ink);
+  transition:transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+}
+.choice:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink);background:#FFFEF8;}
+.choice:hover .choice-key{background:var(--amber);color:var(--ink);}
+.choice:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink);}
+.choice-key{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--paper-2);display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:19px;line-height:1;margin-top:2px;transition:background-color .12s ease, color .12s ease;}
+.choice-body{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;}
+.choice-title{font-size:19px;font-weight:800;letter-spacing:-.025em;line-height:1.38;word-break:keep-all;overflow-wrap:anywhere;}
+.choice-desc{font-size:14px;font-weight:500;color:var(--ink-2);line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;}
+
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 4px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:-.01em;line-height:1.3;white-space:nowrap;}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none;}
+.t-buff{background:var(--forest-soft);color:var(--forest);}
+.t-nerf{background:var(--rust-soft);color:var(--rust);}
+.t-sub{background:var(--navy-soft);color:var(--navy);}
+.t-bug{background:var(--plum-soft);color:var(--plum);}
+.t-emg{background:var(--amber-soft);color:var(--amber-deep);}
+.t-gift{background:var(--olive-soft);color:var(--olive);}
+
+/* ───────── verdict ───────── */
+.verdict-card{
+  position:relative;
+  margin-top:16px;
+  background:var(--paper-2);
+  border:2px solid var(--ink);
+  border-radius:22px;
+  padding:30px 26px 22px;
+  box-shadow:0 5px 0 var(--ink);
+}
+.stamp{
+  position:absolute;top:-21px;right:18px;
+  font-family:var(--serif);font-weight:900;font-size:28px;line-height:1;letter-spacing:.03em;
+  padding:9px 15px 11px;
+  border:3px solid currentColor;border-radius:12px;
+  background:var(--paper-2);
+  box-shadow:inset 0 0 0 2px currentColor;
+  transform:rotate(5deg);
+  animation:stampIn .38s cubic-bezier(.2,1.5,.4,1) both;
+  white-space:nowrap;
+}
+.is-hit .stamp{color:var(--forest);}
+.is-miss .stamp{color:var(--rust);}
+@keyframes stampIn{
+  0%{opacity:0;transform:rotate(10deg) scale(1.08);}
+  60%{opacity:1;transform:rotate(3.5deg) scale(.96);}
+  100%{opacity:1;transform:rotate(5deg) scale(1);}
+}
+.verdict-title{font-family:var(--serif);font-weight:900;font-size:31px;line-height:1.32;letter-spacing:-.03em;margin-top:7px;word-break:keep-all;overflow-wrap:anywhere;}
+.verdict-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:12px;}
+.pick-line{font-size:13px;font-weight:700;color:var(--ink-2);line-height:1.5;word-break:keep-all;}
+.pick-line b{font-weight:900;color:var(--ink);}
+.pick-line .chip{margin:0 2px;}
+.is-hit .pick-line b.ok{color:var(--forest);}
+.is-miss .pick-line b.no{color:var(--rust);}
+.verdict-body{margin-top:12px;font-size:15.5px;line-height:1.68;font-weight:500;word-break:keep-all;overflow-wrap:anywhere;}
+.deltas{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.delta{display:inline-flex;align-items:center;gap:5px;padding:7px 13px 8px;border-radius:12px;border:1.5px solid var(--ink);background:var(--paper);font-size:13.5px;font-weight:700;white-space:nowrap;}
+.delta b{font-family:var(--serif);font-size:16.5px;font-weight:900;}
+.delta s{color:var(--ink-3);font-weight:600;}
+.delta .up{color:var(--forest);font-weight:900;}
+.delta .down{color:var(--rust);font-weight:900;}
+.delta .flat{color:var(--ink-2);font-weight:800;}
+.comments{margin-top:18px;padding-top:14px;border-top:1.5px dashed rgba(36,31,24,.28);display:flex;flex-direction:column;gap:9px;}
+.comments-title{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--ink-2);}
+.comment{background:var(--paper);border:1.5px solid rgba(36,31,24,.16);border-radius:14px;padding:10px 14px 11px;}
+.comment-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;}
+.c-nick{font-weight:800;color:var(--ink);overflow-wrap:anywhere;}
+.c-like{color:var(--rust);font-weight:800;white-space:nowrap;}
+.c-text{margin-top:3px;font-size:14.5px;line-height:1.58;word-break:keep-all;overflow-wrap:anywhere;}
+.verdict-actions{margin-top:20px;display:flex;justify-content:flex-end;}
+
+/* ───────── ending ───────── */
+.end-card{
+  background:var(--paper-2);
+  border:2px solid var(--ink);
+  border-radius:24px;
+  padding:30px 30px 24px;
+  box-shadow:0 5px 0 var(--ink);
+}
+.grade-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 22px;align-items:center;margin-top:6px;}
+.grade-tier{font-family:var(--serif);font-weight:900;font-size:54px;line-height:1.12;letter-spacing:-.035em;word-break:keep-all;}
+.grade-stars{margin-top:6px;font-size:21px;letter-spacing:2px;line-height:1;}
+.star{color:rgba(36,31,24,.16);}
+.star.on{color:var(--amber);}
+.grade-rate{font-family:var(--serif);font-weight:900;font-size:80px;line-height:.95;letter-spacing:-.045em;text-align:right;white-space:nowrap;}
+.grade-rate small{font-size:.4em;margin-left:3px;letter-spacing:0;}
+.grade-sub{grid-column:1 / -1;font-size:13.5px;font-weight:700;color:var(--ink-2);text-align:right;margin-top:-4px;}
+.grade-quote{grid-column:1 / -1;margin-top:10px;font-size:15.5px;font-weight:600;color:var(--ink-2);line-height:1.62;word-break:keep-all;}
+.new-best{display:inline-flex;align-items:center;gap:5px;margin-top:12px;background:var(--amber);border:2px solid var(--ink);border-radius:999px;padding:5px 15px 6px;font-size:12.5px;font-weight:900;letter-spacing:.04em;transform:rotate(-2deg);box-shadow:0 2px 0 var(--ink);}
+.end-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px;}
+.stat{background:var(--paper);border:1.5px solid rgba(36,31,24,.18);border-radius:14px;padding:10px 13px 11px;display:flex;flex-direction:column;gap:2px;min-width:0;}
+.stat span{font-size:11px;font-weight:800;color:var(--ink-2);letter-spacing:.05em;white-space:nowrap;}
+.stat b{font-family:var(--serif);font-size:22px;font-weight:900;line-height:1.25;letter-spacing:-.02em;white-space:nowrap;}
+.score-title{margin-top:20px;font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--ink-2);}
+.score-list{list-style:none;margin:9px 0 0;display:flex;flex-direction:column;gap:6px;}
+.score-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:var(--paper);border:1.5px solid rgba(36,31,24,.14);}
+.score-row .mark{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;color:var(--paper-2);line-height:1;}
+.score-row.is-hit .mark{background:var(--forest);}
+.score-row.is-miss .mark{background:var(--rust);}
+.score-main{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 6px;}
+.score-num{font-family:var(--serif);font-size:13px;font-weight:900;color:var(--ink-3);}
+.score-main b{font-size:14.5px;font-weight:800;letter-spacing:-.01em;}
+.score-main .ver{font-size:11.5px;font-weight:700;color:var(--ink-2);}
+.score-pick{width:100%;font-size:11.5px;font-weight:600;color:var(--ink-2);line-height:1.4;}
+.score-type{flex:none;}
+.end-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
+.end-actions .btn{flex:1 1 200px;}
+.copy-note{margin-top:10px;font-size:13px;font-weight:700;color:var(--forest);min-height:20px;}
+
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:18px;padding:0 4px;font-size:12px;font-weight:600;color:var(--ink-3);}
+
+/* ───────── responsive ───────── */
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr);padding:16px 16px 28px;gap:12px;}
+  .masthead{position:static;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 8px;}
+  .mast-kicker{flex:0 0 100%;font-size:10.5px;letter-spacing:.16em;}
+  .mast-kicker::before{width:18px;}
+  .mast-title{font-size:29px;line-height:1.15;letter-spacing:-.03em;}
+  .only-wide{display:none !important;}
+  .only-narrow{display:block !important;}
+  .hud{gap:12px;padding:10px 14px;border-radius:14px;}
+  .hud-round strong,.combo-val strong{font-size:21px;}
+  .hud-rate{font-size:18px;}
+  .hud-label{font-size:10px;}
+  .pips{gap:6px;margin:10px 2px 12px;}
+  .pip{width:22px;height:22px;font-size:11px;}
+  .patch-card{padding:16px 16px 14px;border-radius:18px;}
+  .patch-logo{width:38px;height:38px;font-size:17px;}
+  .patch-game{font-size:15.5px;}
+  .patch-tag{display:none;}
+  .patch-note{font-size:24px;line-height:1.45;margin-top:12px;}
+  .patch-foot{font-size:12px;margin-top:12px;}
+  .ask{margin:16px 3px 9px;font-size:12.5px;}
+  .choice{grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px 13px 13px 11px;border-radius:16px;}
+  .choice-key{width:32px;height:32px;font-size:16px;}
+  .choice-title{font-size:17px;}
+  .choice-desc{font-size:13.5px;}
+  .verdict-card{padding:26px 16px 18px;border-radius:18px;}
+  .stamp{font-size:23px;right:12px;top:-18px;padding:7px 11px 8px;}
+  .verdict-title{font-size:23px;}
+  .verdict-body{font-size:14.5px;}
+  .verdict-actions .btn{width:100%;}
+  .cover{padding:22px 18px 24px;border-radius:20px;}
+  .cover-title{font-size:29px;}
+  .cover-lead{font-size:15px;}
+  .how li{padding:11px 12px;gap:10px;}
+  .how b{font-size:14.5px;}
+  .how .how-d{font-size:13px;}
+  .end-card{padding:22px 16px 20px;border-radius:20px;}
+  .grade-hero{grid-template-columns:minmax(0,1fr);}
+  .grade-tier{font-size:38px;}
+  .grade-rate{font-size:62px;text-align:left;margin-top:2px;}
+  .grade-sub{text-align:left;}
+  .end-stats{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .end-actions .btn{flex:1 1 100%;}
+  .btn{padding:14px 22px;min-height:56px;font-size:17.5px;}
+  .btn-xl{font-size:18.5px;padding:16px 24px;min-height:60px;}
+  .foot{font-size:11px;margin-top:14px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important;}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="masthead">
+    <p class="mast-kicker">PATCHNOTE ORACLE · VOL. 01</p>
+    <h1 class="mast-title">패치노트 <em>예언자</em></h1>
+    <p class="mast-tag only-wide">운영진의 한 줄,<br>그 속에 숨은 진실을 읽어라.</p>
+    <div class="seal only-wide" aria-hidden="true">
+      <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="70" cy="70" r="66" fill="#FFFBF0" stroke="#241F18" stroke-width="2.5"/>
+        <circle cx="70" cy="70" r="58" fill="none" stroke="#241F18" stroke-width="1.2" stroke-dasharray="1.5 4.5"/>
+        <circle cx="70" cy="61" r="30" fill="#EBA53C" stroke="#241F18" stroke-width="3"/>
+        <path d="M46 61a24 24 0 0 1 10-20" fill="none" stroke="#FFFBF0" stroke-width="4" stroke-linecap="round" opacity=".92"/>
+        <path d="M84 46l3.6 9.4 9.4 3.6-9.4 3.6L84 72l-3.6-9.4L71 59l9.4-3.6z" fill="#FFFBF0"/>
+        <circle cx="60" cy="60" r="2.6" fill="#241F18"/>
+        <circle cx="77" cy="62" r="2.6" fill="#241F18"/>
+        <path d="M60 71q10 8 20 0" fill="none" stroke="#241F18" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M50 96h40l7 13H43z" fill="#241F18"/>
+      </svg>
+    </div>
+    <p class="mast-credit only-wide">예언가 등급 5단계 · 한 판 8~10라운드 · 약 3분</p>
+    <div class="record only-wide" id="recordBox" aria-label="내 최고 기록">
+      <div class="record-head">내 최고 기록</div>
+      <div class="record-grid">
+        <div><span>최고 적중률</span><b id="recRate">—</b></div>
+        <div><span>최고 콤보</span><b id="recCombo">—</b></div>
+        <div><span>누적 판 수</span><b id="recRuns">0판</b></div>
+      </div>
+    </div>
+    <p class="disclaimer only-wide">등장하는 게임명·운영사·커뮤니티·댓글은 전부 가상의 픽션입니다. 실존 게임 및 운영사와 무관합니다.</p>
+  </aside>
+
+  <main class="stage" id="stage">
+    <header class="hud hidden" id="hud">
+      <div class="hud-round">
+        <span class="hud-label">라운드</span>
+        <div><strong id="hudRound">1</strong><span class="of"> / <span id="hudTotal">9</span></span></div>
+      </div>
+      <div class="hud-conf">
+        <div class="hud-conf-top">
+          <span class="hud-label">신뢰도</span>
+          <strong class="hud-rate" id="hudRate">—</strong>
+        </div>
+        <div class="gauge" id="gauge" role="progressbar" aria-label="예언 신뢰도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="gauge-fill" id="gaugeFill"></div>
+        </div>
+      </div>
+      <div class="hud-combo">
+        <span class="hud-label">콤보</span>
+        <div class="combo-val"><strong id="hudCombo">0</strong><span class="combo-fire" id="comboFire" aria-hidden="true">🔥</span></div>
+      </div>
+    </header>
+    <ol class="pips hidden" id="pips" aria-label="라운드 진행"></ol>
+
+    <!-- 시작 화면 -->
+    <section class="screen" id="screen-start" aria-label="시작 화면">
+      <div class="cover">
+        <p class="eyebrow">COVER STORY · 오늘의 예언</p>
+        <h2 class="cover-title">운영진의 “일부”는<br>대체 누구일까?</h2>
+        <p class="cover-lead">모호한 패치노트 한 줄을 읽고, 실제로 벌어질 일을 맞히는 예언 게임. 버프인 척하는 너프, 신규 콘텐츠인 척하는 스킨을 가려내세요.</p>
+        <ol class="how">
+          <li>
+            <span class="how-n" aria-hidden="true">1</span>
+            <div><b>패치노트를 읽는다</b><span class="how-d">“일부 비정상적인 상호작용을 개선했습니다.” — 무슨 말일까요?</span></div>
+          </li>
+          <li>
+            <span class="how-n" aria-hidden="true">2</span>
+            <div><b>세 가지 예언 중 하나를 고른다</b><span class="how-d">버프 · 너프 · 잠수함 패치 · 치명적 버그 · 긴급점검 · 보상 사료</span></div>
+          </li>
+          <li>
+            <span class="how-n" aria-hidden="true">3</span>
+            <div><b>실제 결과와 커뮤 반응으로 채점한다</b><span class="how-d">신뢰도는 예언 적중률, 콤보는 연속 적중. 최종 예언가 등급은 5단계.</span></div>
+          </li>
+        </ol>
+        <button type="button" class="btn btn-primary btn-xl btn-start" id="startBtn">오늘의 예언 시작하기 <span class="arrow" aria-hidden="true">→</span></button>
+        <div class="record record-inline only-narrow" aria-label="내 최고 기록">
+          <div class="record-head">내 최고 기록</div>
+          <div class="record-grid">
+            <div><span>최고 적중률</span><b id="recRateM">—</b></div>
+            <div><span>최고 콤보</span><b id="recComboM">—</b></div>
+            <div><span>누적 판 수</span><b id="recRunsM">0판</b></div>
+          </div>
+        </div>
+        <p class="disclaimer disclaimer-inline only-narrow">등장하는 게임명·운영사·커뮤니티·댓글은 전부 가상의 픽션입니다. 실존 게임 및 운영사와 무관합니다.</p>
+      </div>
+    </section>
+
+    <!-- 라운드 화면 -->
+    <section class="screen hidden" id="screen-round" aria-label="패치노트 예언">
+      <article class="patch-card">
+        <div class="patch-head">
+          <div class="patch-logo logo-a" id="rLogo" aria-hidden="true">별</div>
+          <div class="patch-headtxt">
+            <div class="patch-game"><span id="rGame">게임명</span><span class="patch-ver" id="rVer">v0.0.0</span></div>
+            <div class="patch-meta" id="rMeta">공식 포럼 · 패치노트</div>
+          </div>
+          <span class="patch-tag">운영자 공지</span>
+        </div>
+        <blockquote class="patch-note" id="rNote">“패치노트 문장”</blockquote>
+        <p class="patch-foot">이 한 줄, 운영진의 진심은? — 정답은 하늘만 압니다.</p>
+      </article>
+      <h2 class="ask">당신의 예언은?</h2>
+      <div class="choices" id="choices"></div>
+    </section>
+
+    <!-- 판정 화면 -->
+    <section class="screen hidden" id="screen-verdict" aria-label="예언 판정">
+      <article class="verdict-card is-hit" id="verdictCard">
+        <div class="stamp" id="stamp" aria-hidden="true">예언 적중!</div>
+        <p class="eyebrow">실제 패치 결과</p>
+        <h2 class="verdict-title" id="vTitle">결과 제목</h2>
+        <div class="verdict-tags">
+          <span class="chip t-nerf" id="vType">너프</span>
+          <span class="pick-line" id="vPick">내 예언</span>
+        </div>
+        <p class="verdict-body" id="vBody">결과 설명</p>
+        <div class="deltas">
+          <span class="delta" id="dRate"></span>
+          <span class="delta" id="dCombo"></span>
+        </div>
+        <div class="comments">
+          <p class="comments-title">커뮤니티 베스트 댓글</p>
+          <div id="comments"></div>
+        </div>
+        <div class="verdict-actions">
+          <button type="button" class="btn btn-primary btn-xl" id="nextBtn">다음 패치노트 →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 엔딩 화면 -->
+    <section class="screen hidden" id="screen-end" aria-label="예언 성적표">
+      <article class="end-card">
+        <p class="eyebrow">FINAL REPORT · 예언 성적표</p>
+        <div class="grade-hero">
+          <div>
+            <h2 class="grade-tier" id="gradeTier">커뮤 장로</h2>
+            <div class="grade-stars" id="gradeStars" aria-hidden="true"></div>
+          </div>
+          <div class="grade-rate"><span id="gradeRate">78</span><small>%</small></div>
+          <p class="grade-sub" id="gradeSub">9번의 예언 중 7번 적중</p>
+          <p class="grade-quote" id="gradeQuote">등급 한 줄 평</p>
+        </div>
+        <div><span class="new-best hidden" id="newBest">★ NEW BEST · 최고 적중률 갱신</span></div>
+        <div class="end-stats">
+          <div class="stat"><span>적중</span><b id="endHits">0 / 0</b></div>
+          <div class="stat"><span>최고 콤보</span><b id="endCombo">0연속</b></div>
+          <div class="stat"><span>최고 적중률</span><b id="endBestRate">0%</b></div>
+          <div class="stat"><span>누적 판 수</span><b id="endRuns">1판</b></div>
+        </div>
+        <p class="score-title">회차별 예언 기록</p>
+        <ol class="score-list" id="scoreList"></ol>
+        <div class="end-actions">
+          <button type="button" class="btn btn-primary btn-xl" id="copyBtn">예언 성적표 복사</button>
+          <button type="button" class="btn btn-ghost btn-xl" id="againBtn">한 판 더 <span class="arrow" aria-hidden="true">→</span></button>
+        </div>
+        <p class="copy-note" id="copyNote" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <footer class="foot">
+      <span>© 2026 zciop · MIT License · 모든 게임·운영사·커뮤니티·댓글은 가상의 픽션</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ─────── 데이터: 100% 가상의 게임·운영사·커뮤니티 픽션 ─────── */
+  var DATA = [
+    {
+      id: 'star-candy', game: '별사탕 원정대', ver: 'v2.14.0', date: '12월 9일 패치', comm: '공식 포럼 · 별사탕 광장',
+      note: '일부 비정상적인 상호작용을 개선했습니다.',
+      options: [
+        { type: '너프', title: '‘성기사 무한 실드’ 루프가 막힌다', desc: '3주간 유저들이 애용한 무적 루프. 이제 실드가 겹치지 않는다.' },
+        { type: '버프', title: '3주째 안 터지던 치명타가 고쳐진다', desc: '‘비정상 상호작용’이 곧 버그. 고치면 마법사 딜이 18% 오른다.' },
+        { type: '잠수함 패치', title: '마법사 계수도 조용히 -5%', desc: '노트 어디에도 없는 ‘계수 조정’이 업데이트 파일에 들어 있다.' }
+      ],
+      answer: 0,
+      resultTitle: '3주 차 성기사 무한 실드 루프, 폭풍 너프',
+      result: '유저들이 ‘성기사 무한 실드’라 부르며 3주간 애용하던 무적 루프가 막혔다. 실드는 이제 겹치지 않고, 성기사 게시판은 3시간째 폭주 중이다.',
+      comments: [
+        { nick: '실드겹치기장인', text: '3주 동안 이거 재밌었는데… 운영진이 재밌는 건 참 못 참네 ㅋㅋ', likes: 1284 },
+        { nick: '성기사접는중', text: '‘비정상적 상호작용’ 아니고 ‘비정상적으로 센 우리’라고 해라', likes: 842 }
+      ]
+    },
+    {
+      id: 'crescent-farm', game: '초승달 농장', ver: 'v1.8.3', date: '12월 11일 패치', comm: '공식 카페 · 초승달 밭일단',
+      note: '플레이어 피드백을 반영해 난이도를 조정했습니다.',
+      options: [
+        { type: '버프', title: '밤 몬스터 절반, 성장 15% 단축', desc: '피드백은 ‘너무 어렵다’였다. 이번엔 운영진이 귀를 열었다.' },
+        { type: '너프', title: '자정 이후 몬스터가 2배로', desc: '‘난이도 조정’은 나쁜 쪽으로 이뤄질 수도 있다. 밤 농사가 공포 게임.' },
+        { type: '잠수함 패치', title: '희귀 씨앗 확률 0.5%로', desc: '난이도는 그대로고, 드롭률만 조용히 내려갔다.' }
+      ],
+      answer: 0,
+      resultTitle: '‘난이도 조정’이 이번엔 진짜 좋은 쪽이었다',
+      result: '밤 시간 몬스터 출현이 절반으로 줄고, 작물 성장 시간이 15% 짧아졌다. ‘피드백 반영’ 문구가 이렇게 무섭지 않게 쓰일 수도 있다는 걸 보여준 사례.',
+      comments: [
+        { nick: '밭갈이10년차', text: '운영진이 바뀌었나요? 실화면 이거 칭찬합니다 (진심)', likes: 967 },
+        { nick: '밤농사러버', text: '이번엔 ‘조정’이 아니라 ‘선물’이라고 써 줄래요', likes: 511 }
+      ]
+    },
+    {
+      id: 'spiral-tower', game: '나선의 탑: 리버스', ver: 'v0.913', date: '12월 12일 패치', comm: '공식 포럼 · 탑 공략 게시판',
+      note: '서버 안정성을 대폭 강화했습니다.',
+      options: [
+        { type: '긴급점검', title: '패치 1시간 뒤 서버 다운, 14시간 점검', desc: '사과 보상은 ‘별사탕 젤리 3개’. 복구된 서버는 더 느려졌다.' },
+        { type: '잠수함 패치', title: '파티 보상 거래가 막힌다', desc: '안정성을 위해 유저끼리 보상 나눠 주기가 막혔다.' },
+        { type: '치명적 버그', title: '캐릭터가 가끔 하늘로 날아간다', desc: '안정성 강화 후 등장한 새로운 이동기(…).' }
+      ],
+      answer: 0,
+      resultTitle: '패치 1시간 뒤 전 서버 다운, 14시간 만에 복구',
+      result: '오후 8시 7분, 점검 안내도 없이 전 서버가 멈췄다. 14시간 뒤 돌아온 서버는 더 느려져 있었고, 사과 보상은 ‘별사탕 젤리 3개’였다.',
+      comments: [
+        { nick: '탑12층거주자', text: '14시간 점검하고 젤리 3개 ㅋㅋㅋㅋㅋㅋ', likes: 2031 },
+        { nick: '점검시간측정기', text: '‘대폭 강화’ = 대폭 다운. 국어사전에 추가해 주세요', likes: 1499 }
+      ]
+    },
+    {
+      id: 'crimson-arena', game: '홍염 아레나', ver: 'v5.2.1', date: '12월 13일 패치', comm: '공식 커뮤 · 아레나 장터',
+      note: '특정 챔피언의 과도한 성능을 조정했습니다.',
+      options: [
+        { type: '너프', title: '신규 챔피언 ‘서리안’ 계수 -8%', desc: '과도한 성능이면 깎는 게 맞다. 교과서적인 너프.' },
+        { type: '잠수함 패치', title: '‘조정’했더니 2% 더 세진다', desc: '계수를 조정한 결과가 상승. 버그 수정은 하나도 없다.' },
+        { type: '버프', title: '약체 챔피언 5명이 일괄 상향', desc: '‘서리안’을 기준점으로 삼아 나머지를 끌어올렸다.' }
+      ],
+      answer: 1,
+      resultTitle: '‘너프’해 놓고 2% 더 세졌다',
+      result: '패치 후 ‘서리안’의 승률이 오히려 2% 올랐다. 노트에는 ‘조정’이라고만 적혀 있고, 버그 수정 항목은 단 하나도 없었다. 아레나 장터는 지금 불타는 중이다.',
+      comments: [
+        { nick: '서리안원챔', text: '너프해 줬다매… 고맙다… 고맙다… (승률 57% 찍음)', likes: 1742 },
+        { nick: '패치노트번역기', text: '‘조정’ = 방향은 맞는데 부호가 틀림', likes: 905 }
+      ]
+    },
+    {
+      id: 'space-courier', game: '우주 택배 기사', ver: 'v3.0.1', date: '12월 14일 패치', comm: '공식 게시판 · 궤도 물류센터',
+      note: '알려진 문제를 수정 중이며, 불편을 드려 죄송합니다.',
+      options: [
+        { type: '치명적 버그', title: '‘알려진 문제’는 그대로, 새 문제만 추가', desc: '택배가 전부 행성 반대편으로 배송되기 시작했다.' },
+        { type: '보상 사료', title: '무료 배송권 5장 지급, 버그는 그대로', desc: '사과문과 함께 배송권 5장. 문제는 하나도 안 고쳐졌다.' },
+        { type: '버프', title: '물류창고 버그가 진짜로 고쳐진다', desc: '3주를 괴롭히던 창고 정리 버그가 드디어 해결됐다.' }
+      ],
+      answer: 1,
+      resultTitle: '사과는 빠르게, 수정은 나중에 — 무료 배송권 5장',
+      result: '공지 후 30분 만에 보상 우편으로 무료 배송권 5장이 지급됐다. 정작 ‘알려진 문제’인 창고 정리 버그는 다음 패치로 미뤄졌고, 배송은 여전히 꼬인다.',
+      comments: [
+        { nick: '택배기사1호', text: '버그는 안 고치고 과자 줬다 ㅋㅋㅋㅋ', likes: 1120 },
+        { nick: '배송권5장', text: '무료 배송권 5장으로 내 시간 5시간을 돌려받을 수 있으면 좋겠다', likes: 733 }
+      ]
+    },
+    {
+      id: 'moon-rabbit', game: '달 토끼 방치기', ver: 'v1.2.0', date: '12월 15일 패치', comm: '공식 라운지 · 달방 라운지',
+      note: '일부 아이템의 가격이 조정되었습니다.',
+      options: [
+        { type: '잠수함 패치', title: '‘월계수 잎’만 1 → 2로 오른다', desc: '가격이 바뀐 아이템은 단 1종. 그 1종은 아무도 안 쓴다.' },
+        { type: '너프', title: '인기 재료 ‘별가루’ 판매가 -20%', desc: '채집으로 먹고사는 유저들의 수익이 반토막 난다.' },
+        { type: '버프', title: '희귀 재료 판매가 2배로', desc: '드디어 창고에 쌓아 둔 재고를 팔 때가 왔다.' }
+      ],
+      answer: 0,
+      resultTitle: '가격이 바뀐 건 ‘월계수 잎’ 1종뿐, 1 → 2',
+      result: '패치노트 한 줄의 주인공은 ‘월계수 잎’. 가격이 1골드에서 2골드가 됐다. 아무도 안 쓰는 아이템이다. 이걸 공지에 적은 시간이 더 길었다는 후문.',
+      comments: [
+        { nick: '월계수잎재고999', text: '이걸 패치노트에 적는 시간에 퀘스트 하나 고쳐 주지 ㅋㅋㅋ', likes: 1588 },
+        { nick: '달방접음', text: '월계수 잎 1→2 ㅋㅋㅋㅋㅋㅋㅋㅋ 내 재고 999개 소원 성취', likes: 1043 }
+      ]
+    },
+    {
+      id: 'citadel-oath', game: '성채의 서약', ver: 'v7.4.2', date: '12월 16일 패치', comm: '공식 포럼 · 서약 기록소',
+      note: '무한 루프를 유발하던 버그를 수정했습니다.',
+      options: [
+        { type: '너프', title: '2년 묵은 ‘기능’이 버그로 삭제된다', desc: '‘문지르기 성채’ 루프 삭제. 성채 도전 비용은 3배로 오른다.' },
+        { type: '버프', title: '루프 보상이 정상화된다', desc: '루프를 돌려도 손해 보던 문제가 드디어 개선됐다.' },
+        { type: '잠수함 패치', title: '루프는 그대로, 보상만 0이 된다', desc: '여전히 돌아가지만 아무것도 나오지 않는다.' }
+      ],
+      answer: 0,
+      resultTitle: '2년간 ‘공략’이었던 것이 버그가 되었다',
+      result: '‘무한 루프’는 2년째 유저들이 공략집에 올려두고 쓰던 ‘문지르기 성채’였다. 수정 후 성채 도전 비용이 3배로 오르며, 성채 공략집은 통째로 폐기됐다.',
+      comments: [
+        { nick: '성채도사', text: '2년 동안 기능이었으면 그건 기능이지 버그가 아니지 않나요', likes: 1360 },
+        { nick: '공략집저자', text: '내 공략집 40페이지가 오늘 휴지가 됐습니다. 감사합니다', likes: 990 }
+      ]
+    },
+    {
+      id: 'sky-garden', game: '하늘정원 연금술사', ver: 'v4.0.0', date: '12월 17일 패치', comm: '공식 포럼 · 연금술 도서관',
+      note: '일부 스킬의 설명을 명확하게 다듬었습니다.',
+      options: [
+        { type: '잠수함 패치', title: '지속시간 8초 → 6초로 줄어든다', desc: '설명에 ‘최대 6초’가 추가됐고 실제 수치도 줄었다. 스킬 이름은 없다.' },
+        { type: '버프', title: '작동 안 하던 옵션이 드디어 작동한다', desc: '‘최대 3개’라는 설명이 이제 진짜로 3개를 겹칠 수 있게 됐다.' },
+        { type: '너프', title: '스킬 효과가 절반으로', desc: '설명을 다듬다가 효과까지 같이 다듬었다.' }
+      ],
+      answer: 0,
+      resultTitle: '설명을 다듬었더니 지속시간이 8초 → 6초',
+      result: '‘명확하게 다듬은’ 문구는 ‘최대 6초’. 실제 지속시간도 8초에서 6초로 줄었다. 패치노트 어디에도 그 스킬의 이름은 등장하지 않는다.',
+      comments: [
+        { nick: '연금술수석', text: '설명을 다듬었다고? 너프였다고 해라 ㅋㅋㅋ', likes: 1215 },
+        { nick: '문서검열단', text: '문장을 고치면 수치도 고쳐지는 신기한 패치', likes: 784 }
+      ]
+    },
+    {
+      id: 'beat-planet', game: '비트 행성: 리듬 스타', ver: 'v2.9.0', date: '12월 18일 패치', comm: '공식 라운지 · 비트 광장',
+      note: '일부 곡의 보상이 재조정되었습니다.',
+      options: [
+        { type: '치명적 버그', title: '28곡이 전부 같은 곡으로 표시된다', desc: '패치 직후 모든 곡이 ‘은하수 리프레인’으로 보이고, 주간 보상은 잠겼다.' },
+        { type: '너프', title: '인기곡 보상 절반, 신곡 소폭 상향', desc: '누가 좋아하는지는 운영진도 안다.' },
+        { type: '버프', title: '인기곡 보상이 2배로', desc: '리듬 게임 유저에게 이런 날이 오다니.' }
+      ],
+      answer: 0,
+      resultTitle: '전곡이 ‘은하수 리프레인’이 되어 버렸다',
+      result: '보상 재조정 직후, 곡 선택 화면의 28곡 전부가 ‘은하수 리프레인’으로 표시됐다. 주간 보상은 이미 ‘수령 완료’로 잠겨 아무도 받지 못했다.',
+      comments: [
+        { nick: '리듬고인물', text: '28곡 전부 은하수 리프레인 ㅋㅋㅋㅋㅋㅋㅋ', likes: 2210 },
+        { nick: '보상재조정', text: '보상 재조정 = 보상 0으로 재조정. 명불허전', likes: 1677 }
+      ]
+    },
+    {
+      id: 'battle-contract', game: '전장의 계약서', ver: 'v1.0.7', date: '12월 19일 패치', comm: '공식 포럼 · 계약 광장',
+      note: '부정 행위 방지를 위한 시스템을 도입했습니다.',
+      options: [
+        { type: '버프', title: '매크로 1,800개 계정 정지, 거래소 안정', desc: '탐지 시스템이 실제로 작동했다. 커뮤 최초의 긍정 여론.' },
+        { type: '너프', title: 'Wi-Fi만 흔들려도 클라이언트가 꺼진다', desc: '부정행위로 판정된 사람은 다름 아닌 ‘약한 공유기’ 유저들.' },
+        { type: '긴급점검', title: '도입 첫날 오작동으로 전 서버 차단', desc: '시스템이 자기네 서버부터 부정행위로 잡았다.' }
+      ],
+      answer: 1,
+      resultTitle: '부정행위로 잡힌 건 ‘약한 공유기’였다',
+      result: '탐지 시스템은 매크로 대신, 와이파이가 잠깐 흔들린 정상 유저를 골라냈다. 클라이언트가 강제 종료되는 사례가 12건 보고됐고, 운영진은 ‘네트워크 환경을 점검해 달라’는 답변을 달았다.',
+      comments: [
+        { nick: '공유기바꿔야함', text: '공유기를 바꿔야 하는 게임은 처음이네요 ㅋㅋㅋ', likes: 1890 },
+        { nick: '우리집Wifi', text: '부정행위 = 나쁜 Wi-Fi. 오늘도 피해자', likes: 1234 }
+      ]
+    },
+    {
+      id: 'soup-atelier', game: '탕탕 수프 공방', ver: 'v2.2.0', date: '12월 20일 패치', comm: '공식 카페 · 수프 끓이는 집',
+      note: '신규 콘텐츠를 추가했습니다.',
+      options: [
+        { type: '잠수함 패치', title: '‘신규 콘텐츠’는 유료 스킨 3종', desc: '던전이 아니라 상점이다. 1종에 19,900원.' },
+        { type: '버프', title: '신규 던전 등장, 보상도 파격', desc: '드디어 할 거리가 생겼다.' },
+        { type: '긴급점검', title: '신규 던전 입장 즉시 클라이언트 종료', desc: '콘텐츠는 추가됐다. 들어갈 수 없을 뿐.' }
+      ],
+      answer: 0,
+      resultTitle: '‘신규 콘텐츠’란 이름의 유료 스킨 3종 (1종 19,900원)',
+      result: '신규 콘텐츠는 새 던전이 아니라 상점의 스킨 3종이었다. 수프 냄비가 반짝이는 스킨까지 19,900원. 던전은 여전히 없다.',
+      comments: [
+        { nick: '수프냄비장인', text: '신규 콘텐츠라길래 던전인 줄 알았지 ㅋㅋㅋ', likes: 1444 },
+        { nick: '무과금수프', text: '콘텐츠=스킨, 던전=없음. 오늘도 배고프다', likes: 877 }
+      ]
+    },
+    {
+      id: 'goblin-td', game: '고블린 타워 디펜스', ver: 'v8.8', date: '12월 21일 패치', comm: '공식 포럼 · 타워 기록',
+      note: '밸런스를 전반적으로 개선했습니다.',
+      options: [
+        { type: '치명적 버그', title: '30웨이브에서 적이 안 나온다', desc: '발이 묶여 라운드가 끝나지 않는다. 랭킹은 ‘무한 방치’로 채워진다.' },
+        { type: '버프', title: '최애 타워 ‘수리공’이 드디어 상향', desc: '수리공 값이 이제 제값을 한다.' },
+        { type: '잠수함 패치', title: '적 이동속도만 3% 빨라진다', desc: '딱 한 줄. 눈에 안 띌 만큼.' }
+      ],
+      answer: 0,
+      resultTitle: '30웨이브에서 적이 안 나온다 — 영원한 디펜스',
+      result: '‘전반적인 개선’의 결과는 30웨이브 프리즈. 적이 등장하지 않아 게임이 끝나지 않고, 그 사이 랭킹 상위권은 ‘무한 방치’ 기록으로 채워졌다.',
+      comments: [
+        { nick: '타워장인', text: '30웨이브에서 멈추는 게 ‘개선’입니까 ㅋㅋㅋ', likes: 1310 },
+        { nick: '밤샘방치중', text: '이제 잠 안 자고 순위권 갑니다. 감사합니다', likes: 962 }
+      ]
+    },
+    {
+      id: 'mocha-cafe', game: '모카 행성 카페', ver: 'v1.1.5', date: '12월 22일 패치', comm: '공식 라운지 · 모카 라운지',
+      note: '출석 보상을 개선했습니다.',
+      options: [
+        { type: '버프', title: '7일 출석 보상 2배, 300 → 600', desc: '한 달 개근 시 한정 인테리어까지. 이번엔 진짜다.' },
+        { type: '너프', title: '출석 주기가 7일에서 14일로', desc: '보상은 그대로인데 받는 날이 멀어졌다.' },
+        { type: '잠수함 패치', title: '28일 보상만 조용히 삭제', desc: '눈에 잘 안 띄는 칸이 사라졌다.' }
+      ],
+      answer: 0,
+      resultTitle: '7일 출석 보상 2배, 이번엔 진짜 개선',
+      result: '7일 연속 출석 보상이 300에서 600으로 올랐고, 한 달 개근 시 한정 인테리어가 지급된다. 출석 보상이 ‘개선’이라는 말로 진짜 좋아지는 날도 있다.',
+      comments: [
+        { nick: '모카라떼한잔', text: '이번엔 진짜다!! 출석 보상 개선 = 살아있는 게임', likes: 1055 },
+        { nick: '30일개근', text: '한정 인테리어까지 준다고? 운영진 오늘 멋지다', likes: 640 }
+      ]
+    },
+    {
+      id: 'dark-archivist', game: '어둠의 기록관', ver: 'v0.9.4', date: '12월 23일 패치', comm: '공식 포럼 · 기록 보관소',
+      note: '긴급 서버 점검이 완료되었습니다. 보상 지급이 완료되었습니다.',
+      options: [
+        { type: '치명적 버그', title: '보상 2중 지급, 회수 후 잔고 -30', desc: '사과 보석 30개가 두 번 들어왔고, 회수는 ‘이미 쓴 사람’에게서 마이너스로.' },
+        { type: '보상 사료', title: '보석 30개 + 부활 주문서 1장', desc: '점검 6시간치 보상치고는 무난한 선.' },
+        { type: '잠수함 패치', title: '이벤트 일정 하루 연기, 보상 없음', desc: '‘보상 지급 완료’라고 썼지만 지급된 건 없다.' }
+      ],
+      answer: 0,
+      resultTitle: '보석 30개가 60개로, 회수는 ‘잔고 -30’으로',
+      result: '보상 우편이 두 번 발송돼 보석 60개가 지급됐다. 운영진은 회수 대신 이미 쓴 유저의 잔고를 -30으로 만들었고, 기록관 곳곳에서 ‘마이너스 보석’ 인증이 쏟아졌다.',
+      comments: [
+        { nick: '마이너스보석', text: '보상 지급이 ‘완료’된 게 아니라 ‘2회’였습니다 ㅋㅋㅋ', likes: 1975 },
+        { nick: '기록관사서', text: '잔고 -30으로 부활 주문서 사야 하는 사람 여기요', likes: 1289 }
+      ]
+    }
+  ];
+
+  var KEY = 'patchnote-oracle.v1';
+  var PAGE_URL = 'https://zciop.github.io/patchnote-oracle/';
+  var TYPE_CLS = {
+    '버프': 't-buff',
+    '너프': 't-nerf',
+    '잠수함 패치': 't-sub',
+    '치명적 버그': 't-bug',
+    '긴급점검': 't-emg',
+    '보상 사료': 't-gift'
+  };
+  var GRADES = [
+    { min: 85, tier: '오라클 1티어', stars: 5, quote: '운영진이 키보드를 두드리기 전에 진심을 읽는 자. 커뮤니티가 ‘총무님’이라 부른다.' },
+    { min: 70, tier: '커뮤 장로', stars: 4, quote: '패치노트 한 줄의 냄새를 맡고 “이거 너프지”를 맞힌다. 댓글창의 신뢰받는 어른.' },
+    { min: 55, tier: '패치 독심술사', stars: 3, quote: '반은 맞히고 반은 빗나간다. 그런데 그 반이 오늘의 승부처다.' },
+    { min: 35, tier: '행복회로 가동중', stars: 2, quote: '“이번엔 진짜 좋아지겠지.” 그 순수한 마음이 다음 판을 만든다.' },
+    { min: 0, tier: '운영진의 먹잇감', stars: 1, quote: '“일부”는 언제나 당신이었을지도 모른다. 그래도 다음 패치노트는 온다.' }
+  ];
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function shuffle(arr){
+    for (var i = arr.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function gradeFor(rate){
+    for (var i = 0; i < GRADES.length; i++){
+      if (rate >= GRADES[i].min) return GRADES[i];
+    }
+    return GRADES[GRADES.length - 1];
+  }
+
+  var run = null;
+  var screenName = 'start';
+
+  /* ─────── 저장 ─────── */
+  function loadRecord(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return { bestRate: 0, bestCombo: 0, runs: 0, lastPlayedAt: null };
+      var o = JSON.parse(raw) || {};
+      return {
+        bestRate: Number(o.bestRate) || 0,
+        bestCombo: Number(o.bestCombo) || 0,
+        runs: Number(o.runs) || 0,
+        lastPlayedAt: o.lastPlayedAt || null
+      };
+    } catch (e) {
+      return { bestRate: 0, bestCombo: 0, runs: 0, lastPlayedAt: null };
+    }
+  }
+  function saveRecord(rec){
+    try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {}
+  }
+  function renderRecord(){
+    var rec = loadRecord();
+    var has = rec.runs > 0;
+    var rate = has ? rec.bestRate + '%' : '—';
+    var combo = has ? String(rec.bestCombo) : '—';
+    var runs = rec.runs + '판';
+    ['recRate', 'recRateM'].forEach(function(id){ var el = $(id); if (el) el.textContent = rate; });
+    ['recCombo', 'recComboM'].forEach(function(id){ var el = $(id); if (el) el.textContent = combo; });
+    ['recRuns', 'recRunsM'].forEach(function(id){ var el = $(id); if (el) el.textContent = runs; });
+  }
+
+  /* ─────── 한 판 구성 ─────── */
+  function buildRun(){
+    var total = 8 + Math.floor(Math.random() * 3); /* 8~10라운드 */
+    var picked = shuffle(DATA.slice()).slice(0, total);
+    var rounds = picked.map(function(sc){
+      var opts = shuffle(sc.options.map(function(o, idx){
+        return { type: o.type, title: o.title, desc: o.desc, correct: idx === sc.answer };
+      }));
+      return {
+        id: sc.id, game: sc.game, ver: sc.ver, date: sc.date, comm: sc.comm, note: sc.note,
+        resultTitle: sc.resultTitle, result: sc.result, comments: sc.comments,
+        opts: opts,
+        correctIdx: opts.findIndex(function(o){ return o.correct; })
+      };
+    });
+    return { rounds: rounds, total: total, i: 0, hits: 0, answeredCount: 0, streak: 0, bestStreak: 0, answered: false, history: [], result: null };
+  }
+
+  /* ─────── HUD ─────── */
+  function currentRate(){
+    return run.answeredCount ? Math.round(run.hits / run.answeredCount * 100) : null;
+  }
+  function renderHud(){
+    $('hudRound').textContent = String(run.i + 1);
+    $('hudTotal').textContent = String(run.total);
+    var rate = currentRate();
+    $('hudRate').textContent = rate === null ? '—' : rate + '%';
+    $('gaugeFill').style.width = (rate === null ? 0 : rate) + '%';
+    $('gauge').setAttribute('aria-valuenow', String(rate === null ? 0 : rate));
+    $('hudCombo').textContent = String(run.streak);
+    $('comboFire').classList.toggle('hot', run.streak >= 2);
+    renderPips();
+  }
+  function renderPips(){
+    var pips = $('pips');
+    var html = '';
+    for (var k = 0; k < run.total; k++){
+      var cls = 'pip';
+      var mark = '';
+      var label = (k + 1) + '라운드';
+      if (k < run.history.length){
+        var h = run.history[k];
+        cls += h.hit ? ' hit' : ' miss';
+        mark = h.hit ? '✓' : '✗';
+        label += h.hit ? ' 적중' : ' 빗나감';
+      } else if (k === run.i){
+        cls += ' now';
+        label += ' 진행 중';
+      } else {
+        label += ' 예정';
+      }
+      html += '<li class="' + cls + '" aria-label="' + label + '">' + mark + '</li>';
+    }
+    pips.innerHTML = html;
+  }
+
+  /* ─────── 라운드 렌더 ─────── */
+  function logoClass(game){
+    var s = 0;
+    for (var i = 0; i < game.length; i++) s += game.charCodeAt(i);
+    return ['logo-a', 'logo-b', 'logo-c', 'logo-d'][s % 4];
+  }
+  function renderRound(){
+    var r = run.rounds[run.i];
+    $('rGame').textContent = r.game;
+    $('rVer').textContent = r.ver;
+    $('rMeta').textContent = r.comm + ' · ' + r.date;
+    $('rNote').textContent = '“' + r.note + '”';
+    var logo = $('rLogo');
+    logo.textContent = r.game.charAt(0);
+    logo.className = 'patch-logo ' + logoClass(r.game);
+    var letters = ['A', 'B', 'C'];
+    $('choices').innerHTML = r.opts.map(function(o, idx){
+      return '<button type="button" class="choice" data-i="' + idx + '" aria-label="예언 ' + letters[idx] + ': ' + esc(o.type) + '. ' + esc(o.title) + '">' +
+        '<span class="choice-key" aria-hidden="true">' + letters[idx] + '</span>' +
+        '<span class="choice-body">' +
+          '<span class="chip ' + TYPE_CLS[o.type] + '">' + esc(o.type) + '</span>' +
+          '<span class="choice-title">' + esc(o.title) + '</span>' +
+          '<span class="choice-desc">' + esc(o.desc) + '</span>' +
+        '</span>' +
+      '</button>';
+    }).join('');
+    renderHud();
+  }
+
+  /* ─────── 판정 렌더 ─────── */
+  function renderVerdict(r, chosenIdx, hit, beforeRate, afterRate){
+    var card = $('verdictCard');
+    card.classList.toggle('is-hit', hit);
+    card.classList.toggle('is-miss', !hit);
+    $('stamp').textContent = hit ? '예언 적중!' : '빗나감!';
+    var actual = r.opts[r.correctIdx];
+    var mine = r.opts[chosenIdx];
+    $('vTitle').textContent = r.resultTitle;
+    var vt = $('vType');
+    vt.className = 'chip ' + TYPE_CLS[actual.type];
+    vt.textContent = actual.type;
+    $('vBody').textContent = r.result;
+    $('vPick').innerHTML = '내 예언: <span class="chip ' + TYPE_CLS[mine.type] + '">' + esc(mine.type) + '</span> <b class="' + (hit ? 'ok' : 'no') + '">' + (hit ? '✓' : '✗') + '</b> ' + esc(mine.title);
+    var rateHtml;
+    if (beforeRate === null){
+      rateHtml = '신뢰도 <s>첫 예언</s> → <b>' + afterRate + '%</b>';
+    } else {
+      var d = afterRate - beforeRate;
+      var tag = d > 0 ? '<span class="up">▲' + d + '</span>' : d < 0 ? '<span class="down">▼' + Math.abs(d) + '</span>' : '<span class="flat">±0</span>';
+      rateHtml = '신뢰도 <s>' + beforeRate + '%</s> → <b>' + afterRate + '%</b> ' + tag;
+    }
+    $('dRate').innerHTML = rateHtml;
+    $('dCombo').innerHTML = hit
+      ? '콤보 <b>' + run.streak + '</b>연속 ' + (run.streak >= 2 ? '🔥' : '')
+      : '콤보 <b>0</b> · 연속 기록 끊김';
+    $('comments').innerHTML = r.comments.map(function(c){
+      return '<div class="comment">' +
+        '<div class="comment-head"><span class="c-nick">' + esc(c.nick) + '</span><span class="c-like">♥ ' + Number(c.likes).toLocaleString('ko-KR') + '</span></div>' +
+        '<p class="c-text">' + esc(c.text) + '</p>' +
+      '</div>';
+    }).join('');
+    $('nextBtn').textContent = (run.i + 1 >= run.total) ? '예언 성적표 보기 →' : '다음 패치노트 →';
+  }
+
+  /* ─────── 엔딩 렌더 ─────── */
+  function renderEnd(){
+    var res = run.result;
+    var grade = res.grade;
+    $('gradeTier').textContent = grade.tier;
+    $('gradeQuote').textContent = grade.quote;
+    $('gradeRate').textContent = String(res.rate);
+    $('gradeSub').textContent = res.total + '번의 예언 중 ' + res.hits + '번 적중 · 이번 판 최고 ' + run.bestStreak + '연속';
+    var stars = '';
+    for (var k = 0; k < 5; k++) stars += '<span class="star' + (k < grade.stars ? ' on' : '') + '" aria-hidden="true">★</span>';
+    $('gradeStars').innerHTML = stars + '<span class="sr-only">5점 만점에 ' + grade.stars + '점</span>';
+    var nb = $('newBest');
+    nb.classList.toggle('hidden', !res.isNewBest);
+    nb.textContent = res.wasFirst ? '★ 첫 성적표 · NEW BEST' : '★ NEW BEST · 최고 적중률 갱신';
+    $('endHits').textContent = res.hits + ' / ' + res.total;
+    $('endCombo').textContent = res.rec.bestCombo + '연속';
+    $('endBestRate').textContent = res.rec.bestRate + '%';
+    $('endRuns').textContent = res.rec.runs + '판';
+    $('scoreList').innerHTML = run.history.map(function(h, idx){
+      return '<li class="score-row ' + (h.hit ? 'is-hit' : 'is-miss') + '">' +
+        '<span class="mark" aria-hidden="true">' + (h.hit ? '✓' : '✗') + '</span>' +
+        '<div class="score-main">' +
+          '<span class="score-num">' + (idx + 1) + '</span>' +
+          '<b>' + esc(h.game) + '</b><span class="ver">' + esc(h.ver) + '</span>' +
+          (h.hit ? '' : '<span class="score-pick">내 예언: ' + esc(h.picked) + '</span>') +
+        '</div>' +
+        '<span class="chip score-type ' + TYPE_CLS[h.actual] + '">' + esc(h.actual) + '</span>' +
+      '</li>';
+    }).join('');
+    $('copyBtn').textContent = '예언 성적표 복사';
+    var note = $('copyNote');
+    note.textContent = '';
+    note.style.color = '';
+    renderRecord();
+  }
+
+  /* ─────── 화면 전환 ─────── */
+  function show(name, opts){
+    screenName = name;
+    ['start', 'round', 'verdict', 'end'].forEach(function(s){
+      document.getElementById('screen-' + s).classList.toggle('hidden', s !== name);
+    });
+    var inGame = (name === 'round' || name === 'verdict');
+    $('hud').classList.toggle('hidden', !inGame);
+    $('pips').classList.toggle('hidden', !inGame);
+    window.scrollTo(0, 0);
+    if (!opts || opts.focus !== false){
+      var target = { verdict: 'nextBtn', end: 'copyBtn' }[name];
+      if (target){
+        try { $(target).focus({ preventScroll: true }); } catch (e) {}
+      }
+    }
+  }
+
+  /* ─────── 게임 진행 ─────── */
+  function startRun(){
+    run = buildRun();
+    renderRound();
+    show('round');
+  }
+  function choose(idx){
+    if (!run || run.answered) return;
+    var r = run.rounds[run.i];
+    if (!r || idx < 0 || idx >= r.opts.length) return;
+    run.answered = true;
+    var prevAnswered = run.answeredCount;
+    var prevHits = run.hits;
+    var hit = (idx === r.correctIdx);
+    run.answeredCount += 1;
+    if (hit){
+      run.hits += 1;
+      run.streak += 1;
+      if (run.streak > run.bestStreak) run.bestStreak = run.streak;
+    } else {
+      run.streak = 0;
+    }
+    run.history.push({
+      game: r.game, ver: r.ver,
+      actual: r.opts[r.correctIdx].type,
+      picked: r.opts[idx].type,
+      hit: hit
+    });
+    var afterRate = Math.round(run.hits / run.answeredCount * 100);
+    var beforeRate = prevAnswered ? Math.round(prevHits / prevAnswered * 100) : null;
+    renderVerdict(r, idx, hit, beforeRate, afterRate);
+    renderHud();
+    show('verdict');
+  }
+  function next(){
+    if (!run || !run.answered) return;
+    if (run.i + 1 >= run.total){ finishRun(); return; }
+    run.i += 1;
+    run.answered = false;
+    renderRound();
+    show('round');
+  }
+  function finishRun(){
+    var total = run.total;
+    var hits = run.hits;
+    var rate = Math.round(hits / total * 100);
+    var grade = gradeFor(rate);
+    var prev = loadRecord();
+    var wasFirst = !prev.runs;
+    var isNewBest = rate > (prev.bestRate || 0);
+    var rec = {
+      bestRate: Math.max(prev.bestRate || 0, rate),
+      bestCombo: Math.max(prev.bestCombo || 0, run.bestStreak),
+      runs: (prev.runs || 0) + 1,
+      lastPlayedAt: new Date().toISOString()
+    };
+    saveRecord(rec);
+    run.result = { rate: rate, hits: hits, total: total, grade: grade, isNewBest: isNewBest, wasFirst: wasFirst, rec: rec };
+    renderEnd();
+    show('end');
+  }
+
+  /* ─────── 성적표 복사 ─────── */
+  function shareUrl(){
+    if (location.protocol === 'http:' || location.protocol === 'https:'){
+      return location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    }
+    return PAGE_URL;
+  }
+  function buildShareText(){
+    var res = run.result;
+    var lines = [];
+    lines.push('🔮 패치노트 예언자 — 예언 성적표');
+    lines.push('등급: ' + res.grade.tier + ' · ' + res.total + '번 중 ' + res.hits + '번 적중 (' + res.rate + '%)');
+    lines.push('최고 콤보 ' + run.bestStreak + '연속 · 역대 최고 적중률 ' + res.rec.bestRate + '% · 누적 ' + res.rec.runs + '판');
+    lines.push('');
+    run.history.forEach(function(h, idx){
+      lines.push((idx + 1) + '. ' + (h.hit ? '✓' : '✗') + ' ' + h.game + ' ' + h.ver + ' → ' + h.actual + (h.hit ? '' : ' (내 예언: ' + h.picked + ')'));
+    });
+    lines.push('');
+    lines.push('▶ 나도 예언해 보기: ' + shareUrl());
+    return lines.join('\n');
+  }
+  async function copyText(text){
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) {}
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e2) { return false; }
+  }
+  async function doCopy(){
+    if (!run || !run.result) return;
+    var text = buildShareText();
+    var ok = await copyText(text);
+    var btn = $('copyBtn');
+    var note = $('copyNote');
+    btn.textContent = ok ? '✓ 복사됨!' : '복사 실패 — 다시 눌러 주세요';
+    note.textContent = ok ? '예언 성적표를 클립보드에 붙여넣을 수 있어요.' : '브라우저가 복사를 막았어요. 한 번 더 눌러 주세요.';
+    note.style.color = ok ? '' : 'var(--rust)';
+    if (ok){
+      setTimeout(function(){
+        if (run && run.result && screenName === 'end') btn.textContent = '예언 성적표 복사';
+      }, 2600);
+    }
+  }
+
+  /* ─────── 테스트용 읽기 전용 훅 ─────── */
+  window.__PO_TEST__ = {
+    state: function(){
+      if (!run) return null;
+      return {
+        i: run.i, total: run.total, answered: run.answered,
+        hits: run.hits, streak: run.streak, bestStreak: run.bestStreak,
+        history: run.history.map(function(h){ return { game: h.game, ver: h.ver, actual: h.actual, picked: h.picked, hit: h.hit }; }),
+        done: !!run.result,
+        result: run.result ? { rate: run.result.rate, hits: run.result.hits, total: run.result.total, tier: run.result.grade.tier, stars: run.result.grade.stars, isNewBest: run.result.isNewBest } : null
+      };
+    },
+    correctIndex: function(){ return (run && run.rounds[run.i]) ? run.rounds[run.i].correctIdx : -1; },
+    roundId: function(){ return (run && run.rounds[run.i]) ? run.rounds[run.i].id : null; },
+    screen: function(){ return screenName; },
+    record: function(){ return loadRecord(); }
+  };
+
+  /* ─────── 초기화 ─────── */
+  function init(){
+    renderRecord();
+    $('startBtn').addEventListener('click', startRun);
+    $('againBtn').addEventListener('click', startRun);
+    $('nextBtn').addEventListener('click', next);
+    $('choices').addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('.choice') : null;
+      if (btn) choose(Number(btn.getAttribute('data-i')));
+    });
+    $('copyBtn').addEventListener('click', doCopy);
+    show('start', { focus: false });
+  }
+  init();
+})();
+</script>
+</body>
+</html>
