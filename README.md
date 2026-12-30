@@ -55,20 +55,20 @@
 
 ## 검증 (Playwright E2E)
 
-배포 전·후 아래를 Playwright(Chromium)로 자동 검증했습니다.
+배포 전·후 아래를 Playwright(Chromium)로 자동 검증합니다. CI는 로컬 모드(`PO_SKIP_LIVE=1`)로 돌고, 라이브 스모크는 배포 후 `PO_LIVE_URL`로 직접 실행합니다.
 
 - **데스크톱 1440×900**: 정답·오답 혼합 경로로 한 판 완주 → 등급(커뮤 장로) · 별점 4개 · 회차별 점수판 → 성적표 복사(클립보드 텍스트 확인) → 새로고침 후 최고 기록 유지
 - **모바일 390×844**: 전부 정답(오라클 1티어 · 100%) · 전부 오답(운영진의 먹잇감 · 0%) 두 판 완주 → 역대 최고 기록 유지 → 새로고침 후 유지
 - **공통**: 콘솔 에러 0 · 페이지 에러 0 · 외부 요청 0 · 1440/390 모두 가로 넘침 0 · 선택지·주요 버튼 터치 높이 48px 이상 · `localStorage['patchnote-oracle.v1']` 값 확인
 - **라이브 스모크**: 배포된 Pages URL에서 시작 → 1라운드 정답 판정 → 콘솔 에러 0 · 동일 출처 외 요청 0 · 모바일 가로 넘침 0
-- 최종 실행 기준 **205/205 체크 통과** (한 판의 라운드 수가 8~10으로 매번 달라 체크 수는 실행마다 조금씩 변동)
-- 스크린샷: `desktop-start.png`, `desktop-round.png`, `desktop-verdict.png`, `desktop-verdict-miss.png`, `desktop-ending.png`, `mobile-round.png`, `mobile-verdict.png`, `mobile-verdict-miss.png`, `mobile-ending.png`, `mobile-ending-low.png`, `live-desktop.png` 등
+- 로컬 모드 E2E(`PO_SKIP_LIVE=1`, CI 기본) 기준 **172/172 체크 통과** (한 판의 라운드 수가 8~10으로 매번 달라 체크 수는 실행마다 조금씩 변동)
+- 스크린샷(`test-artifacts/screenshots/`): `desktop-start.png`, `desktop-round.png`, `desktop-verdict.png`, `desktop-verdict-miss.png`, `desktop-ending.png`, `mobile-round.png`, `mobile-verdict.png`, `mobile-verdict-miss.png`, `mobile-ending.png`, `mobile-ending-low.png` 등 (라이브 스모크까지 돌리면 `live-desktop.png` 추가)
 - 게임에는 읽기 전용 테스트 훅 `window.__PO_TEST__`(`state()`, `correctIndex()`, `screen()`, `record()`)가 있어 정답/오답 경로를 의도적으로 구성할 수 있습니다.
 
 ## GitHub Pages 배포
 
 - `.github/workflows/pages.yml` — `main` 푸시 시 `actions/configure-pages@v5` → `actions/upload-pages-artifact@v3` → `actions/deploy-pages@v4`로 배포 (Settings → Pages → Source: **GitHub Actions**).
-- `.github/workflows/ci.yml` — 푸시/PR마다 정적 검사(필수 문구, 외부 `src`/`href` 0, SHA-256 출력).
+- `.github/workflows/ci.yml` — 푸시/PR마다 **정적 검사 + E2E**: 정적 검사(필수 문구, 외부 `src`/`href` 0, SHA-256 출력) 뒤 Playwright E2E(로컬 모드 `PO_SKIP_LIVE=1`, Python 3.12 + Chromium)를 실행합니다.
 - 루트 `index.html` 하나로 동작하므로 별도 빌드 단계가 없습니다.
 
 ## 파일
@@ -77,7 +77,7 @@
 |---|---|
 | `index.html` | 게임 전체 (단일 파일, 외부 의존성 0) |
 | `.github/workflows/pages.yml` | GitHub Pages 배포 워크플로 |
-| `.github/workflows/ci.yml` | 푸시/PR마다 정적 검사(필수 문구, 외부 `src`/`href` 0, SHA-256 출력) |
+| `.github/workflows/ci.yml` | 푸시/PR마다 정적 검사(필수 문구, 외부 `src`/`href` 0, SHA-256 출력) + Playwright E2E(`PO_SKIP_LIVE=1`, Python 3.12 + Chromium) |
 | `README.md` | 이 문서 |
 | `LICENSE` | MIT License © 2026 zciop |
 
