@@ -53,20 +53,17 @@
 - `prefers-reduced-motion` 존중, 키보드 포커스 링, `aria-label`/`aria-live`/`role="progressbar"` 적용.
 - 외부 폰트 · CDN · 이미지 요청 **0** — 아이콘과 파비콘은 인라인 SVG / data URI.
 
-## 검증 (Playwright)
+## 검증 (Playwright E2E)
 
-```bash
-# 로컬 file:// E2E (데스크톱 1440×900 혼합 정답·오답 경로, 모바일 390×844 만점·0점 경로,
-# 복사, reload 후 최고 기록 유지, 콘솔/페이지 에러 0, 외부 요청 0, 가로 넘침 0 등 188개 체크)
-PO_SKIP_LIVE=1 python3 work/patchnote-oracle/test_e2e.py
+배포 전·후 아래를 Playwright(Chromium)로 자동 검증했습니다.
 
-# 배포 후 라이브 스모크 포함 전체 검증
-PO_LIVE_URL=https://zciop.github.io/patchnote-oracle/ python3 work/patchnote-oracle/test_e2e.py --live
-```
-
-- 결과: `test-results.json`, `test-results.md`
-- 스크린샷: `downloads/patchnote-oracle-shots/` (`desktop-start.png`, `desktop-round.png`, `desktop-verdict.png`, `desktop-verdict-miss.png`, `desktop-ending.png`, `mobile-round.png`, `mobile-verdict.png`, `mobile-ending.png`, `live-desktop.png` 등)
-- `test_e2e.py`는 `window.__PO_TEST__`(읽기 전용 테스트 훅: `state()`, `correctIndex()`, `screen()`, `record()`)로 현재 정답 인덱스와 상태를 읽어 정답/오답 경로를 의도적으로 구성합니다.
+- **데스크톱 1440×900**: 정답·오답 혼합 경로로 한 판 완주 → 등급(커뮤 장로) · 별점 4개 · 회차별 점수판 → 성적표 복사(클립보드 텍스트 확인) → 새로고침 후 최고 기록 유지
+- **모바일 390×844**: 전부 정답(오라클 1티어 · 100%) · 전부 오답(운영진의 먹잇감 · 0%) 두 판 완주 → 역대 최고 기록 유지 → 새로고침 후 유지
+- **공통**: 콘솔 에러 0 · 페이지 에러 0 · 외부 요청 0 · 1440/390 모두 가로 넘침 0 · 선택지·주요 버튼 터치 높이 48px 이상 · `localStorage['patchnote-oracle.v1']` 값 확인
+- **라이브 스모크**: 배포된 Pages URL에서 시작 → 1라운드 정답 판정 → 콘솔 에러 0 · 동일 출처 외 요청 0 · 모바일 가로 넘침 0
+- 최종 실행 기준 **205/205 체크 통과** (한 판의 라운드 수가 8~10으로 매번 달라 체크 수는 실행마다 조금씩 변동)
+- 스크린샷: `desktop-start.png`, `desktop-round.png`, `desktop-verdict.png`, `desktop-verdict-miss.png`, `desktop-ending.png`, `mobile-round.png`, `mobile-verdict.png`, `mobile-verdict-miss.png`, `mobile-ending.png`, `mobile-ending-low.png`, `live-desktop.png` 등
+- 게임에는 읽기 전용 테스트 훅 `window.__PO_TEST__`(`state()`, `correctIndex()`, `screen()`, `record()`)가 있어 정답/오답 경로를 의도적으로 구성할 수 있습니다.
 
 ## GitHub Pages 배포
 
@@ -79,8 +76,9 @@ PO_LIVE_URL=https://zciop.github.io/patchnote-oracle/ python3 work/patchnote-ora
 | 파일 | 설명 |
 |---|---|
 | `index.html` | 게임 전체 (단일 파일, 외부 의존성 0) |
-| `test_e2e.py` | Playwright E2E 검증 스크립트 (로컬 + 라이브 스모크) |
-| `test-results.json` / `test-results.md` | 최근 검증 결과 |
+| `.github/workflows/pages.yml` | GitHub Pages 배포 워크플로 |
+| `.github/workflows/ci.yml` | 푸시/PR마다 정적 검사(필수 문구, 외부 `src`/`href` 0, SHA-256 출력) |
+| `README.md` | 이 문서 |
 | `LICENSE` | MIT License © 2026 zciop |
 
 ## English
