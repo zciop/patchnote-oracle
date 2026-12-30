@@ -393,7 +393,8 @@ def run_local(browser):
     src_refs = re.findall(r'(?:src|href)\s*=\s*["\']\s*https?://', html)
     check("외부 src/href 0", len(src_refs) == 0, str(src_refs))
     urls = re.findall(r"https?://[^\s'\"<>)]+", html)
-    check("HTML 내 URL은 배포 주소 상수와 SVG 네임스페이스뿐", set(u for u in urls if not u.startswith("http://www.w3.org/")) == {"https://zciop.github.io/patchnote-oracle/"}, str(sorted(set(urls))))
+    deploy_urls = {"https://zciop.github.io/patchnote-oracle/", "https://zciop.github.io/patchnote-oracle/og.png"}  # 배포 주소(페이지) + OG 이미지
+    check("HTML 내 URL은 배포 주소(페이지·og.png)와 SVG 네임스페이스뿐", set(u for u in urls if not u.startswith("http://www.w3.org/")) == deploy_urls, str(sorted(set(urls))))
     check("외부 요청 0 (실제 네트워크)", len(external_requests) == 0, str(external_requests[:3]))
     check("콘솔 에러 0", len(console_errors) == 0, str(console_errors[:3]))
     check("페이지 에러 0", len(page_errors) == 0, str(page_errors[:3]))
