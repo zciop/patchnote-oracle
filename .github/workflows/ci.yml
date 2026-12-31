@@ -27,14 +27,16 @@ jobs:
           grep -q '빗나감!' index.html
           grep -q '오라클 1티어' index.html
           grep -q '운영진의 먹잇감' index.html
-      - name: No external references
+      - name: No external resource loads
         run: |
-          if grep -Fq 'src="http' index.html || grep -Fq 'href="http' index.html; then
-            echo 'external double-quoted src/href found'
+          # growth hook v1(#gh-hub)의 <a href> 는 다른 탭으로 나가는 링크일 뿐 로드하지 않는다.
+          # 외부에서 불러오는 리소스(src=)만 0 이어야 한다.
+          if grep -Fq 'src="http' index.html || grep -Fq "src='http" index.html; then
+            echo 'external script/img src found'
             exit 1
           fi
-          if grep -Fq "src='http" index.html || grep -Fq "href='http" index.html; then
-            echo 'external single-quoted src/href found'
+          if grep -Eq '<(link|img|iframe)[^>]*(src|href)=.https?://' index.html; then
+            echo 'external link/img/iframe load found'
             exit 1
           fi
           echo 'no external src/href'
