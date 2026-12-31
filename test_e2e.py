@@ -390,11 +390,15 @@ def run_local(browser):
     # ───────────────────────── 정적 검사 ─────────────────────────
     print("\n== STATIC ==")
     html = HTML_PATH.read_text(encoding="utf-8")
-    src_refs = re.findall(r'(?:src|href)\s*=\s*["\']\s*https?://', html)
-    check("외부 src/href 0", len(src_refs) == 0, str(src_refs))
+    # growth hook v1(#gh-hub)은 다른 탭으로 나가는 <a href> 링크만 추가한다 — 리소스를 불러오지 않는다.
+    src_refs = re.findall(r'src\s*=\s*["\']\s*https?://', html)
+    check("외부 src 0 (외부 리소스 로드 없음)", len(src_refs) == 0, str(src_refs))
     urls = re.findall(r"https?://[^\s'\"<>)]+", html)
     deploy_urls = {"https://zciop.github.io/patchnote-oracle/", "https://zciop.github.io/patchnote-oracle/og.png"}  # 배포 주소(페이지) + OG 이미지
-    check("HTML 내 URL은 배포 주소(페이지·og.png)와 SVG 네임스페이스뿐", set(u for u in urls if not u.startswith("http://www.w3.org/")) == deploy_urls, str(sorted(set(urls))))
+    link_urls = {"https://zciop.github.io/%s/" % g for g in (
+        "csat-d100", "pixel-detective", "last-review", "shrink-price", "dinner-nunchi", "room-war", "leave-at-six",
+    )} | {"https://github.com/zciop/patchnote-oracle/issues"}  # growth hook: 이웃 게임 7개 + GitHub Issues
+    check("HTML 내 URL은 배포 주소·이웃 게임 7개·GitHub Issues·SVG 네임스페이스뿐", set(u for u in urls if not u.startswith("http://www.w3.org/")) == deploy_urls | link_urls, str(sorted(set(urls))))
     check("외부 요청 0 (실제 네트워크)", len(external_requests) == 0, str(external_requests[:3]))
     check("콘솔 에러 0", len(console_errors) == 0, str(console_errors[:3]))
     check("페이지 에러 0", len(page_errors) == 0, str(page_errors[:3]))
