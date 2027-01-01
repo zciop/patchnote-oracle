@@ -397,7 +397,12 @@ def run_local(browser):
     deploy_urls = {"https://zciop.github.io/patchnote-oracle/", "https://zciop.github.io/patchnote-oracle/og.png"}  # 배포 주소(페이지) + OG 이미지
     link_urls = {"https://zciop.github.io/%s/" % g for g in (
         "csat-d100", "pixel-detective", "last-review", "shrink-price", "dinner-nunchi", "room-war", "leave-at-six",
-    )} | {"https://github.com/zciop/patchnote-oracle/issues"}  # growth hook: 이웃 게임 7개 + GitHub Issues
+    )} | {
+        "https://github.com/zciop/patchnote-oracle/issues",
+        "https://zciop.github.io/jopan-i/",
+        "https://github.com/zciop/steam-page-lint",
+        "https://github.com/zciop/hangul-ui-lint",
+    }  # growth hook: 이웃 게임 7개 + GitHub Issues + 코어 교차 링크 3개
     check("HTML 내 URL은 배포 주소·이웃 게임 7개·GitHub Issues·SVG 네임스페이스뿐", set(u for u in urls if not u.startswith("http://www.w3.org/")) == deploy_urls | link_urls, str(sorted(set(urls))))
     check("외부 요청 0 (실제 네트워크)", len(external_requests) == 0, str(external_requests[:3]))
     check("콘솔 에러 0", len(console_errors) == 0, str(console_errors[:3]))
