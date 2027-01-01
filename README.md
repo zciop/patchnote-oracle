@@ -68,7 +68,7 @@
 ## GitHub Pages 배포
 
 - `.github/workflows/pages.yml` — `main` 푸시 시 `actions/configure-pages@v5` → `actions/upload-pages-artifact@v3` → `actions/deploy-pages@v4`로 배포 (Settings → Pages → Source: **GitHub Actions**).
-- `.github/workflows/ci.yml` — 푸시/PR마다 **정적 검사 + E2E**: 정적 검사(필수 문구, 외부 `src`/`href` 0, SHA-256 출력) 뒤 Playwright E2E(로컬 모드 `PO_SKIP_LIVE=1`, Python 3.12 + Chromium)를 실행합니다.
+- `.github/workflows/ci.yml` — 푸시/PR마다 **정적 검사 + E2E**: 정적 검사(필수 문구, 외부 `src` 로드 0, SHA-256 출력) 뒤 Playwright E2E(로컬 모드 `PO_SKIP_LIVE=1`, Python 3.12 + Chromium)를 실행합니다.
 - 루트 `index.html` 하나로 동작하므로 별도 빌드 단계가 없습니다.
 
 ## 파일
@@ -77,7 +77,7 @@
 |---|---|
 | `index.html` | 게임 전체 (단일 파일, 외부 의존성 0) |
 | `.github/workflows/pages.yml` | GitHub Pages 배포 워크플로 |
-| `.github/workflows/ci.yml` | 푸시/PR마다 정적 검사(필수 문구, 외부 `src`/`href` 0, SHA-256 출력) + Playwright E2E(`PO_SKIP_LIVE=1`, Python 3.12 + Chromium) |
+| `.github/workflows/ci.yml` | 푸시/PR마다 정적 검사(필수 문구, 외부 `src` 로드 0, SHA-256 출력) + Playwright E2E(`PO_SKIP_LIVE=1`, Python 3.12 + Chromium) |
 | `README.md` | 이 문서 |
 | `LICENSE` | MIT License © 2026 zciop |
 
